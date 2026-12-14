@@ -13,8 +13,8 @@ A job application tracker for college students and recent grads. Keep every appl
 | 5 | Filter by status and sort by date | ✅ Done |
 | 6–10 | Reminders, stats page, AI features, full deployment | 🔜 Sprint 2 |
 
-**Live app:** (add your frontend Cloud Run URL)
-**Backend API:** (add your backend Cloud Run URL)
+**Live app:** https://apptrack-frontend-1031071907598.us-central1.run.app
+**Backend API:** https://apptrack-backend-1031071907598.us-central1.run.app
 
 ## Tech Stack
 
