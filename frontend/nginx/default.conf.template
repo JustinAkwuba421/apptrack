@@ -1,0 +1,17 @@
+server {
+    listen ${PORT};
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Tells the React app where the backend is (set with the API_URL env variable)
+    location = /config.js {
+        default_type application/javascript;
+        add_header Cache-Control "no-store";
+        return 200 'window.API_URL = "${API_URL}";';
+    }
+
+    # Send every other page to the React app
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
