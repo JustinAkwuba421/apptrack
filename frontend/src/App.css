@@ -1,0 +1,208 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #f4f6f9;
+  color: #1f2933;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+header h1 {
+  margin: 0;
+  color: #1f3a5f;
+}
+
+header p {
+  margin: 4px 0 20px;
+  color: #52606d;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e1e5ea;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #52606d;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 8px;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+  color: #1f2933;
+}
+
+button {
+  font: inherit;
+  padding: 8px 14px;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+button.primary {
+  background: #1f3a5f;
+  border-color: #1f3a5f;
+  color: #fff;
+}
+
+button.danger {
+  color: #b42318;
+  border-color: #f3b4ad;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.errors {
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #f3b4ad;
+  border-radius: 6px;
+  padding: 8px 12px 8px 28px;
+  margin: 0 0 12px;
+}
+
+p.errors {
+  padding-left: 12px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.toolbar h2 {
+  margin: 0;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  padding: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #eef1f4;
+  vertical-align: middle;
+}
+
+th {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #7b8794;
+  background: #fafbfc;
+}
+
+td.notes {
+  color: #52606d;
+  max-width: 220px;
+}
+
+.row-actions {
+  white-space: nowrap;
+  display: flex;
+  gap: 6px;
+}
+
+.empty {
+  text-align: center;
+  color: #7b8794;
+}
+
+/* Story 4: color-coded status badges */
+.badge {
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+}
+
+.status-applied {
+  background: #e0ecff;
+  color: #1d4ed8;
+}
+
+.status-interview {
+  background: #fff4d6;
+  color: #9a6700;
+}
+
+.status-offer {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-rejected {
+  background: #fde2e1;
+  color: #b42318;
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
