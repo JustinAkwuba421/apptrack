@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import ApplicationForm from './components/ApplicationForm'
 import ApplicationList from './components/ApplicationList'
+import FollowUps from './components/FollowUps'
 import {
   getApplications,
   createApplication,
   updateApplication,
   deleteApplication
 } from './api'
-import { STATUSES, filterAndSort } from './utils'
+import { STATUSES, filterAndSort, getDueFollowUps } from './utils'
 
 export default function App() {
   const [applications, setApplications] = useState([])
@@ -65,7 +66,18 @@ export default function App() {
     }
   }
 
+  // Story 6: mark a follow-up as done by clearing its date
+  const handleFollowUpDone = async (app) => {
+    try {
+      await updateApplication(app.id, { ...app, followUpDate: '' })
+      await loadApplications()
+    } catch (err) {
+      setError(err.message)
+    }
+  }
+
   const visible = filterAndSort(applications, statusFilter, sort)
+  const dueFollowUps = getDueFollowUps(applications)
 
   return (
     <div className="container">
@@ -73,6 +85,8 @@ export default function App() {
         <h1>AppTrack</h1>
         <p>Keep every job and internship application in one place.</p>
       </header>
+
+      <FollowUps followUps={dueFollowUps} onDone={handleFollowUpDone} />
 
       <ApplicationForm
         key={editing ? editing.id : 'new'}

@@ -2,7 +2,7 @@ const { Pool } = require('pg');
 
 // Columns to return, with the date formatted as YYYY-MM-DD text
 const COLUMNS = `id, company, title, to_char(date_applied, 'YYYY-MM-DD') AS date_applied,
-  link, notes, status, created_at`;
+  link, notes, status, to_char(follow_up_date, 'YYYY-MM-DD') AS follow_up_date, created_at`;
 
 // Turns a database row (snake_case) into the API shape (camelCase)
 const toApi = (row) => ({
@@ -13,6 +13,7 @@ const toApi = (row) => ({
   link: row.link || '',
   notes: row.notes || '',
   status: row.status,
+  followUpDate: row.follow_up_date || null,
   createdAt: row.created_at,
 });
 
@@ -35,6 +36,8 @@ class PostgresStore {
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
       )
     `);
+    // Added in Sprint 3 (Story 6). Safe to run on an existing database.
+    await this.pool.query('ALTER TABLE applications ADD COLUMN IF NOT EXISTS follow_up_date DATE');
   }
 
   async list({ status, sort = 'newest' } = {}) {
@@ -57,9 +60,9 @@ class PostgresStore {
 
   async create(data) {
     const { rows } = await this.pool.query(
-      `INSERT INTO applications (company, title, date_applied, link, notes, status)
-       VALUES ($1, $2, $3, $4, $5, $6) RETURNING ${COLUMNS}`,
-      [data.company, data.title, data.dateApplied, data.link, data.notes, data.status]
+      `INSERT INTO applications (company, title, date_applied, link, notes, status, follow_up_date)
+       VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING ${COLUMNS}`,
+      [data.company, data.title, data.dateApplied, data.link, data.notes, data.status, data.followUpDate]
     );
     return toApi(rows[0]);
   }
@@ -67,9 +70,10 @@ class PostgresStore {
   async update(id, data) {
     const { rows } = await this.pool.query(
       `UPDATE applications
-       SET company = $1, title = $2, date_applied = $3, link = $4, notes = $5, status = $6
-       WHERE id = $7 RETURNING ${COLUMNS}`,
-      [data.company, data.title, data.dateApplied, data.link, data.notes, data.status, id]
+       SET company = $1, title = $2, date_applied = $3, link = $4, notes = $5, status = $6,
+           follow_up_date = $7
+       WHERE id = $8 RETURNING ${COLUMNS}`,
+      [data.company, data.title, data.dateApplied, data.link, data.notes, data.status, data.followUpDate, id]
     );
     return rows[0] ? toApi(rows[0]) : null;
   }

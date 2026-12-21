@@ -16,6 +16,12 @@ function validateApplication(body = {}) {
     errors.push('Date applied must look like YYYY-MM-DD');
   }
 
+  // Story 6: optional follow-up reminder date (empty means no reminder)
+  const hasFollowUp = typeof body.followUpDate === 'string' && body.followUpDate.trim() !== '';
+  if (hasFollowUp && !/^\d{4}-\d{2}-\d{2}$/.test(body.followUpDate)) {
+    errors.push('Follow-up date must look like YYYY-MM-DD');
+  }
+
   const status = body.status === undefined || body.status === '' ? 'Applied' : body.status;
   if (!STATUSES.includes(status)) {
     errors.push(`Status must be one of: ${STATUSES.join(', ')}`);
@@ -27,6 +33,7 @@ function validateApplication(body = {}) {
     dateApplied: body.dateApplied,
     link: typeof body.link === 'string' ? body.link.trim() : '',
     notes: typeof body.notes === 'string' ? body.notes.trim() : '',
+    followUpDate: hasFollowUp ? body.followUpDate : null,
     status,
   };
 

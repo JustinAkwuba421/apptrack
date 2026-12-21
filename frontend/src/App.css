@@ -201,6 +201,43 @@ td.notes {
   color: #b42318;
 }
 
+/* Story 6: follow-up reminders */
+.followups {
+  border-color: #f5c56b;
+  background: #fffaf0;
+}
+
+.followups ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.followups li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #f3e3bf;
+}
+
+.followups li:first-child {
+  border-top: none;
+}
+
+.followup-when {
+  display: block;
+  font-size: 13px;
+  color: #9a6700;
+  margin-top: 2px;
+}
+
+td.due {
+  color: #b42318;
+  font-weight: 600;
+}
+
 @media (max-width: 640px) {
   .form-grid {
     grid-template-columns: 1fr;

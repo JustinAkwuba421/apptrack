@@ -1,4 +1,4 @@
-import { STATUSES, formatDate } from '../utils'
+import { STATUSES, formatDate, todayLocal } from '../utils'
 
 // Shows applications in a table with status dropdowns and edit/delete buttons
 export default function ApplicationList({ applications, onEdit, onDelete, onStatusChange }) {
@@ -19,6 +19,7 @@ export default function ApplicationList({ applications, onEdit, onDelete, onStat
             <th>Job title</th>
             <th>Applied</th>
             <th>Status</th>
+            <th>Follow-up</th>
             <th>Notes</th>
             <th></th>
           </tr>
@@ -42,6 +43,9 @@ export default function ApplicationList({ applications, onEdit, onDelete, onStat
                 >
                   {STATUSES.map((s) => <option key={s}>{s}</option>)}
                 </select>
+              </td>
+              <td className={app.followUpDate && app.followUpDate <= todayLocal() ? 'due' : ''}>
+                {app.followUpDate ? formatDate(app.followUpDate) : '—'}
               </td>
               <td className="notes">{app.notes}</td>
               <td className="row-actions">
