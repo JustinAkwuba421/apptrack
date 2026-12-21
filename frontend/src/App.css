@@ -156,6 +156,12 @@ th {
   background: #fafbfc;
 }
 
+/* Keep dates on one line */
+td:nth-child(3),
+td:nth-child(5) {
+  white-space: nowrap;
+}
+
 td.notes {
   color: #52606d;
   max-width: 220px;
@@ -236,6 +242,113 @@ td.notes {
 td.due {
   color: #b42318;
   font-weight: 600;
+}
+
+/* Page tabs */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e1e5ea;
+}
+
+.tabs button {
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  padding: 8px 14px;
+  font-weight: 600;
+  color: #52606d;
+}
+
+.tabs button.active {
+  color: #1f3a5f;
+  border-bottom-color: #1f3a5f;
+}
+
+/* Story 7: stats page */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tile-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #52606d;
+}
+
+.tile-value {
+  font-size: 30px;
+  font-weight: 700;
+  color: #1f3a5f;
+}
+
+.tile-note {
+  font-size: 12px;
+  color: #7b8794;
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 32px;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.bar-track {
+  background: #eef1f4;
+  border-radius: 6px;
+  height: 22px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  min-width: 2px;
+}
+
+.bar-fill.status-applied {
+  background: #3b82f6;
+}
+
+.bar-fill.status-interview {
+  background: #f59e0b;
+}
+
+.bar-fill.status-offer {
+  background: #22c55e;
+}
+
+.bar-fill.status-rejected {
+  background: #ef4444;
+}
+
+.bar-count {
+  font-weight: 600;
+  text-align: right;
+}
+
+@media (max-width: 800px) {
+  .tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 640px) {

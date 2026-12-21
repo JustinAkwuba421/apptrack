@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const { STATUSES, validateApplication } = require('./validate');
+const { computeStats } = require('./stats');
 
 function createApp(store) {
   const app = express();
@@ -12,6 +13,15 @@ function createApp(store) {
   // Health check
   app.get('/api/health', (req, res) => {
     res.json({ status: 'healthy', storage: store.kind, timestamp: new Date().toISOString() });
+  });
+
+  // Story 7: job search stats
+  app.get('/api/stats', async (req, res, next) => {
+    try {
+      res.json(computeStats(await store.list()));
+    } catch (err) {
+      next(err);
+    }
   });
 
   // List applications (optional ?status=Interview&sort=oldest)
