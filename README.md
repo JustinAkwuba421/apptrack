@@ -2,8 +2,8 @@
 
 A job application tracker for college students and recent grads. Keep every application, its status, follow-up reminders, and your job search stats in one place.
 
-**Live app:** (add your frontend Cloud Run URL)
-**Backend API:** (add your backend Cloud Run URL)
+**Live app:** (https://apptrack-frontend-1031071907598.us-central1.run.app/)
+**Backend API:** (https://apptrack-backend-1031071907598.us-central1.run.app)
 
 ## Features
 
