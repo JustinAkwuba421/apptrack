@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import ApplicationForm from './components/ApplicationForm'
 import ApplicationList from './components/ApplicationList'
 import FollowUps from './components/FollowUps'
+import StatsPage from './components/StatsPage'
 import {
   getApplications,
   createApplication,
@@ -17,6 +18,7 @@ export default function App() {
   const [editing, setEditing] = useState(null)
   const [statusFilter, setStatusFilter] = useState('All')
   const [sort, setSort] = useState('newest')
+  const [page, setPage] = useState('applications')
 
   const loadApplications = async () => {
     try {
@@ -79,13 +81,8 @@ export default function App() {
   const visible = filterAndSort(applications, statusFilter, sort)
   const dueFollowUps = getDueFollowUps(applications)
 
-  return (
-    <div className="container">
-      <header>
-        <h1>AppTrack</h1>
-        <p>Keep every job and internship application in one place.</p>
-      </header>
-
+  const applicationsPage = (
+    <>
       <FollowUps followUps={dueFollowUps} onDone={handleFollowUpDone} />
 
       <ApplicationForm
@@ -128,6 +125,32 @@ export default function App() {
           onStatusChange={handleStatusChange}
         />
       )}
+    </>
+  )
+
+  return (
+    <div className="container">
+      <header>
+        <h1>AppTrack</h1>
+        <p>Keep every job and internship application in one place.</p>
+        <nav className="tabs">
+          <button
+            className={page === 'applications' ? 'active' : ''}
+            onClick={() => setPage('applications')}
+          >
+            Applications
+          </button>
+          <button
+            className={page === 'stats' ? 'active' : ''}
+            onClick={() => setPage('stats')}
+          >
+            Stats
+          </button>
+        </nav>
+      </header>
+
+      {/* Story 7: stats page */}
+      {page === 'stats' ? <StatsPage /> : applicationsPage}
     </div>
   )
 }

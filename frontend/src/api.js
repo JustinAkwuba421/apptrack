@@ -19,6 +19,8 @@ async function request(path, options = {}) {
 
 export const getApplications = () => request('/api/applications')
 
+export const getStats = () => request('/api/stats')
+
 export const createApplication = (application) =>
   request('/api/applications', { method: 'POST', body: JSON.stringify(application) })
 

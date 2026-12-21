@@ -121,6 +121,27 @@ describe('AppTrack API', () => {
     });
   });
 
+  describe('Story 7: stats', () => {
+    test('returns zeros when there are no applications', async () => {
+      const res = await request(app).get('/api/stats').expect(200);
+      expect(res.body.total).toBe(0);
+      expect(res.body.responseRate).toBe(0);
+    });
+
+    test('counts applications by status and calculates rates', async () => {
+      const statuses = ['Applied', 'Applied', 'Interview', 'Offer', 'Rejected'];
+      for (const status of statuses) {
+        await request(app).post('/api/applications').send(sample({ status }));
+      }
+      const res = await request(app).get('/api/stats').expect(200);
+      expect(res.body.total).toBe(5);
+      expect(res.body.byStatus).toEqual({ Applied: 2, Interview: 1, Offer: 1, Rejected: 1 });
+      expect(res.body.responseRate).toBe(60); // 3 of 5 heard back
+      expect(res.body.interviewRate).toBe(40); // 2 of 5 reached interview or offer
+      expect(res.body.offers).toBe(1);
+    });
+  });
+
   describe('Story 5: filter and sort', () => {
     beforeEach(async () => {
       await request(app).post('/api/applications').send(sample({ company: 'A', dateApplied: '2026-11-01' }));
