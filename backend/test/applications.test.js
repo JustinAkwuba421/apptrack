@@ -93,6 +93,34 @@ describe('AppTrack API', () => {
     });
   });
 
+  describe('Story 6: follow-up reminders', () => {
+    test('saves a follow-up date', async () => {
+      const res = await request(app)
+        .post('/api/applications')
+        .send(sample({ followUpDate: '2026-12-15' }))
+        .expect(201);
+      expect(res.body.followUpDate).toBe('2026-12-15');
+    });
+
+    test('no follow-up date is stored as null', async () => {
+      const res = await request(app).post('/api/applications').send(sample()).expect(201);
+      expect(res.body.followUpDate).toBeNull();
+    });
+
+    test('marking a follow-up as done clears the date', async () => {
+      const created = await request(app).post('/api/applications').send(sample({ followUpDate: '2026-12-15' }));
+      const res = await request(app)
+        .put(`/api/applications/${created.body.id}`)
+        .send(sample({ followUpDate: '' }))
+        .expect(200);
+      expect(res.body.followUpDate).toBeNull();
+    });
+
+    test('rejects a badly formatted follow-up date', async () => {
+      await request(app).post('/api/applications').send(sample({ followUpDate: '12/15/2026' })).expect(400);
+    });
+  });
+
   describe('Story 5: filter and sort', () => {
     beforeEach(async () => {
       await request(app).post('/api/applications').send(sample({ company: 'A', dateApplied: '2026-11-01' }));

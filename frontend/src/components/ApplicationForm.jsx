@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { STATUSES, emptyForm, validateForm } from '../utils'
+import { STATUSES, emptyForm, toForm, validateForm } from '../utils'
 
 // Form for adding a new application or editing an existing one
 export default function ApplicationForm({ initial, onSave, onCancel }) {
-  const [form, setForm] = useState(initial || emptyForm())
+  const [form, setForm] = useState(initial ? toForm(initial) : emptyForm())
   const [errors, setErrors] = useState([])
   const [saving, setSaving] = useState(false)
 
@@ -59,7 +59,11 @@ export default function ApplicationForm({ initial, onSave, onCancel }) {
             {STATUSES.map((s) => <option key={s}>{s}</option>)}
           </select>
         </label>
-        <label className="full">
+        <label>
+          Follow-up reminder (optional)
+          <input type="date" name="followUpDate" value={form.followUpDate} onChange={handleChange} />
+        </label>
+        <label>
           Job link
           <input name="link" value={form.link} onChange={handleChange} placeholder="https://..." />
         </label>
